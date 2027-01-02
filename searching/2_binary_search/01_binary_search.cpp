@@ -21,7 +21,7 @@ using namespace std;
 // SC: O(1)
 // TC: O(log n)
 
-class BinarySearch {
+class StandardBinarySearch {
  public:
   int search(const vector<int>& nums, int target) {
     int left = 0;
@@ -33,13 +33,37 @@ class BinarySearch {
 
       if (nums[mid] == target)
         return mid;
-      else if (nums[mid] < target) // Use `nums[mid] > target` for descending order.
+      if (nums[mid] < target) // Use `nums[mid] > target` for descending order.
         left = mid + 1;
       else
         right = mid - 1;
     }
 
     return -1;  // `target` not found
+  }
+};
+
+// ================================================================================================
+
+// Recursive Binary Search
+//
+// SC: O(log n)
+// TC: O(log n)
+
+class RecursiveBinarySearch {
+ private:
+  int search(int left, int right, int target, const vector<int>& nums) {
+    if (left > right) return -1;
+    int mid = left + (right - left) / 2;
+    if (nums[mid] == target) return mid;
+    if (nums[mid] < target) return search(mid + 1, right, target, nums);
+    return search(left, mid - 1, target, nums);
+  }
+
+ public:
+  int search(const vector<int>& nums, int target) {
+    int size = static_cast<int>(nums.size());
+    return search(0, size - 1, target, nums);
   }
 };
 
@@ -64,7 +88,7 @@ class BinarySearch {
 // SC: O(1)
 // TC: O(log n)
 
-class BinarySearch {
+class LowerBoundBinarySearch {
  public:
   int search(const vector<int>& nums, int target) {
     int left = 0;
